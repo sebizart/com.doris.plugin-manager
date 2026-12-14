@@ -55,6 +55,8 @@ namespace Doris.PluginManager.Editor
             _deployOptions.CopyRelease = o.Length > 1 && o[1] == '1';
             _deployOptions.Perforce = o.Length > 2 && o[2] == '1';
             _org = EditorPrefs.GetString(PrefsOrg, "");
+            if (string.IsNullOrWhiteSpace(_org))
+                _org = DorisGit.GitHubOwner(DorisPluginDeployer.ManagerPlugin()?.GitUrl) ?? "";
             Refresh();
             if (!SessionState.GetBool(SessionChecked, false))
             {

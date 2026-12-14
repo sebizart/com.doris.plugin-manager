@@ -163,6 +163,12 @@ namespace Doris.PluginManager.Editor
             return url.StartsWith("git+") ? url.Substring(4) : url;
         }
 
+        public static string GitHubOwner(string url)
+        {
+            var m = Regex.Match(url ?? "", @"github\.com[/:]([^/]+)/");
+            return m.Success ? m.Groups[1].Value : null;
+        }
+
         public static string GitHubUrl(string org, string package) =>
             string.IsNullOrWhiteSpace(org) ? null : $"https://github.com/{org.Trim().Trim('/')}/{package}.git";
 

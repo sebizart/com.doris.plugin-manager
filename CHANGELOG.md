@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.4.2
+- Organisation GitHub déduite du dépôt du Plugin Manager lui-même quand elle n'est pas renseignée : les plugins sans adresse de dépôt sont retrouvés sans rien saisir.
+
 ## 0.4.1
 - Mise à jour d'une copie locale (Packages/) plus ancienne que la dernière version publiée : remplacée par la version GitHub en un clic.
 - Corrigé : en passant à GitHub, un fichier déjà ouvert dans une autre changelist était effacé du disque sans être marqué supprimé dans Perforce.
