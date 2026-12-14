@@ -1,0 +1,14 @@
+{
+  "name": "com.doris.plugin-manager",
+  "version": "0.4.0",
+  "displayName": "Doris Plugin Manager",
+  "description": "Fenêtre éditeur pour activer ou désactiver d'un clic les plugins Doris (symboles de compilation) choisir s'ils sont inclus dans les builds release, les déployer dans un autre projet Unity, et les mettre à jour ou les publier via GitHub.",
+  "unity": "6000.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sebizart/com.doris.plugin-manager.git"
+  },
+  "author": {
+    "name": "Doris"
+  }
+}
