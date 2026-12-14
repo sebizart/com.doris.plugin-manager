@@ -104,7 +104,10 @@ namespace Doris.PluginManager.Editor
                 return;
             var files = Directory.GetFiles(embeddedDir, "*", SearchOption.AllDirectories).ToList();
             if (p4 != null)
+            {
+                p4.RevertKeep(files);
                 p4.RunList("delete", files, change);
+            }
             foreach (var f in files.Where(File.Exists))
             {
                 DorisPluginDeployer.MakeWritable(f);

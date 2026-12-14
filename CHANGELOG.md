@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.1
+- Mise à jour d'une copie locale (Packages/) plus ancienne que la dernière version publiée : remplacée par la version GitHub en un clic.
+- Corrigé : en passant à GitHub, un fichier déjà ouvert dans une autre changelist était effacé du disque sans être marqué supprimé dans Perforce.
+
 ## 0.4.0
 - Mises à jour GitHub : versions publiées (étiquettes vX.Y.Z) lues avec le git du poste, mise à jour ou retour à une version précédente via manifest.json et packages-lock.json dans une changelist Perforce numérotée.
 - Le Plugin Manager se met à jour en premier.

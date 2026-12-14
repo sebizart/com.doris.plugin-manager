@@ -655,6 +655,23 @@ namespace Doris.PluginManager.Editor
             return code == 0 ? output.Split('\n').Count(l => l.StartsWith("//")) : 0;
         }
 
+        public void RevertKeep(IEnumerable<string> files)
+        {
+            var list = files.ToList();
+            if (list.Count == 0)
+                return;
+            var argFile = Path.GetTempFileName();
+            try
+            {
+                File.WriteAllLines(argFile, list, new UTF8Encoding(false));
+                Run(Base("-x", argFile, "revert", "-k"), null);
+            }
+            finally
+            {
+                File.Delete(argFile);
+            }
+        }
+
         public void DeleteChange(int change) => Run(Base("change", "-d", change.ToString()), null);
 
         static string Quote(string a) =>

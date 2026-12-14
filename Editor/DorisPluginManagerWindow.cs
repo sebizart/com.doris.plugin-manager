@@ -361,6 +361,17 @@ namespace Doris.PluginManager.Editor
                             }
                         }
                     }
+                    else if (p.Copyable && newer != null)
+                    {
+                        using (new EditorGUI.DisabledScope(blocked))
+                        {
+                            if (GUILayout.Button("Mettre à jour", GUILayout.Width(120f)))
+                            {
+                                ReplaceLocal(p, url, newer);
+                                GUIUtility.ExitGUI();
+                            }
+                        }
+                    }
                     else if (p.Copyable && r?.Versions != null && r.Versions.Contains(p.Version))
                     {
                         if (GUILayout.Button("Passer à GitHub", GUILayout.Width(120f)))
@@ -399,6 +410,14 @@ namespace Doris.PluginManager.Editor
                     return;
                 ApplySpec(p, spec, p.ResolvedPath, $"Doris plugins : {p.DisplayName} {p.Version} depuis GitHub");
             });
+        }
+
+        void ReplaceLocal(DorisPlugin p, string url, string version)
+        {
+            var spec = DorisManifest.Spec(url, version);
+            if (!EditorUtility.DisplayDialog("Plugins Doris", $"Mettre à jour {p.DisplayName} : {p.Version} → {version} ?\n\nLa copie locale (Packages/{p.PackageName}) sera supprimée de Perforce et remplacée dans manifest.json par la version GitHub :\n{spec}\n\nLes modifications locales non publiées seront perdues.", "Mettre à jour", "Annuler"))
+                return;
+            ApplySpec(p, spec, p.ResolvedPath, $"Doris plugins : {p.DisplayName} {version} depuis GitHub");
         }
 
         void ApplySpec(DorisPlugin p, string spec, string embeddedDir, string description)
